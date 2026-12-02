@@ -20,6 +20,7 @@ resource "docker_image" "alpine_linux" {
 resource "docker_container" "nginx" {
   image = docker_image.nginx.image_id
   name = "web"
+  networks_advanced = docker_network.validation_net.name
   ports {
     internal = 80
     external = 8080
@@ -29,12 +30,13 @@ resource "docker_container" "nginx" {
 resource "docker_container" "alpine_linux" {
   image = docker_image.alpine_linux.image_id
   name = "test-client"
+  networks_advanced = docker_network.validation_net.name
   ports {
     internal = 81
     external = 8181
   }
 }
 
-resource "docker_network" "validation-net" {
-  name = "validation-net"
+resource "docker_network" "validation_net" {
+  name = "validation_net"
 }
