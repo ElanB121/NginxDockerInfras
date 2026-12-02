@@ -30,8 +30,11 @@ resource "docker_container" "alpine_linux" {
   image = docker_image.alpine_linux.image_id
   name = "test-client"
   ports {
-    internal = 80
-    external = 8080
+    internal = 81
+    external = 8181
   }
 }
 
+resource "docker_network" "validation-net" {
+  name = "validation-net"
+}
