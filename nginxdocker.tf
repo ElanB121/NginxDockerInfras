@@ -18,8 +18,8 @@ resource "docker_image" "alpine_linux" {
 }
 
 resource "docker_container" "nginx" {
-  image             = docker_image.nginx.image_id
-  name              = "web"
+  image = docker_image.nginx.image_id
+  name  = "web"
   networks_advanced {
     name = docker_network.validation_net.name
   }
@@ -30,17 +30,17 @@ resource "docker_container" "nginx" {
 }
 
 resource "docker_container" "alpine_linux" {
-  image             = docker_image.alpine_linux.image_id
-  name              = "test-client"
+  image = docker_image.alpine_linux.image_id
+  name  = "test-client"
   networks_advanced {
     name = docker_network.validation_net.name
   }
-  ports {
-    internal = 81
-    external = 8181
-  }
+  command = ["sh", "-c", "sleep 300"]
+
 }
 
 resource "docker_network" "validation_net" {
   name = "validation_net"
 }
+
+
