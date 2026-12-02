@@ -35,12 +35,23 @@ resource "docker_container" "alpine_linux" {
   networks_advanced {
     name = docker_network.validation_net.name
   }
-  command = ["sh", "-c", "sleep 300"]
-
+  command    = ["sh", "-c", "sleep 300"]
+  depends_on = [docker_container.nginx]
+  lifecycle {
+    action_trigger {
+      events  = [after_create]
+      actions = [action.docker_exec.http_test]
+    }
+  }
 }
 
 resource "docker_network" "validation_net" {
   name = "validation_net"
 }
 
-
+action "docker_exec" "http_test" {
+  config {
+    container = docker_container.alpine_linux.name
+    command   = ["wget", "-qO-", "http://web"]
+  }
+}
