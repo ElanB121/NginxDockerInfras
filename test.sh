@@ -1,14 +1,14 @@
 #!/bin/sh
 
 body=$(docker exec test-client wget -qO- http://web) || {
-  echo "FAIL" >&2
+  echo "Alpine Linux test-client not reachable" >&2
   exit 1
 }
 
 if [ -z "$body" ]; then
-  echo "FAIL" >&2
+  echo "Web server is not online" >&2
   exit 1
 fi
 
-echo "PASS"
+echo "Web server is online"
 exit 0
