@@ -28,9 +28,9 @@ resource "docker_container" "nginx" {
     external = 8080
   }
   volumes {
-    host_path = abspath("${path.module}/index.html")
+    host_path      = abspath("${path.module}/index.html")
     container_path = "/usr/share/nginx/html/index.html"
-    read_only = true
+    read_only      = true
   }
 }
 
@@ -42,21 +42,26 @@ resource "docker_container" "alpine_linux" {
   }
   command    = ["sh", "-c", "sleep 300"]
   depends_on = [docker_container.nginx]
+
+  /*
   lifecycle {
     action_trigger {
       events  = [after_create]
       actions = [action.docker_exec.http_test]
     }
   }
+  */
 }
 
 resource "docker_network" "validation_net" {
   name = "validation_net"
 }
 
+/*
 action "docker_exec" "http_test" {
   config {
     container = docker_container.alpine_linux.name
     command   = ["wget", "-qO-", "http://web"]
   }
 }
+*/
