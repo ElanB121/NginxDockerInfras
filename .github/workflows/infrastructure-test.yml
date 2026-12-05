@@ -31,7 +31,7 @@ jobs:
         run: terraform plan
       # apply the infrastructure
       - name: Terraform Apply
-        run: terraform apply
+        run: terraform apply -auto-approve
       # double check no changes need to be made
       - name: Terraform Re-plan
         run: terraform plan
@@ -40,7 +40,7 @@ jobs:
         run: sh test.sh
       # remove infrastructure
       - name: Terraform Destroy
-        run: terraform destroy
+        run: terraform destroy -auto-approve
         
       
       
