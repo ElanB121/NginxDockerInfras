@@ -1,0 +1,47 @@
+name: Infrastructure Test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  infrastructure-test:
+    name: Test Terraform Infrastructure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+      # make sure docker is installed
+      - name: Check Docker
+        run: docker version
+      # download Terraform
+      - name: Terraform Installation
+        uses: hashicorp/setup-terraform@4
+      # verify that Terraform installed
+      - name: Terraform Verification
+        run: terraform version
+      # initialize Terraform
+      - name: Terraform Initialize
+        run: terraform init
+      # ensure .tf file is valid
+      - name: Terraform Validate
+        run: terraform validate
+      # plan the infrastructure
+      - name: Terraform Plan
+        run: terraform plan
+      # apply the infrastructure
+      - name: Terraform Apply
+        run: terraform apply
+      # double check no changes need to be made
+      - name: Terraform Re-plan
+        run: terraform plan
+      # run test script
+      - name: web server test
+        run: sh test.sh
+      # remove infrastructure
+      - name: Terraform Destroy
+        run: terraform destroy
+        
+      
+      
+        
