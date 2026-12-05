@@ -16,7 +16,7 @@ jobs:
         run: docker version
       # download Terraform
       - name: Terraform Installation
-        uses: hashicorp/setup-terraform@latest
+        uses: hashicorp/setup-terraform@v2.0.3
       # verify that Terraform installed
       - name: Terraform Verification
         run: terraform version
